@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pièces de rack réseau</title>
-<meta name="claude:search" content="Site web en français de Rackwerk, un atelier d'usinage qui fabrique des pièces de rack 19 pouces pour l'industrie du réseau : patch panels, blank plates, vented plates et plaques UCP, en anodisé noir lisse ou brossé. On parcourt le catalogue, fait pivoter les pièces en 3D, choisit hauteur, fini et gravure de logo, puis envoie une demande de soumission, aussi pour une pièce usinée sur mesure. Style industriel sobre en noir, blanc et gris, comme un catalogue de fournisseur B2B.">
+<meta name="claude:search" content="Site web en français de U-net, un atelier d'usinage qui fabrique des pièces de rack 19 pouces pour l'industrie du réseau : patch panels, blank plates, vented plates et plaques UCP, en anodisé noir lisse ou brossé. On parcourt le catalogue, fait pivoter les pièces en 3D, choisit hauteur, fini et gravure de logo, puis envoie une demande de soumission, aussi pour une pièce usinée sur mesure. Style industriel sobre en noir, blanc et gris, comme un catalogue de fournisseur B2B.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -195,7 +195,7 @@ th{font-weight:500;color:var(--soft);padding-right:12px}
   <div>
     <h2>Demande de soumission</h2>
     <p>Décrivez vos pièces, les quantités et les finitions voulues. Nous répondons généralement en un jour ouvrable.</p>
-    <dl><dt>Courriel</dt><dd>ventes.rackwerk@gmail.com</dd></dl>
+    <dl><dt>Courriel</dt><dd>ventes.u-net@gmail.com</dd></dl>
   </div>
   <form id="form" novalidate>
     <input type="text" id="fWeb" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
@@ -223,7 +223,7 @@ th{font-weight:500;color:var(--soft);padding-right:12px}
 </div></section>
 
 <footer class="band"><div class="wrap">
-  <span class="logo" style="color:#fff"><svg class="mono" viewBox="0 0 64 64" aria-hidden="true"><mask id="mF"><rect width="64" height="64" fill="#fff"/><text x="32" y="47" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="42" letter-spacing="0" fill="#000">U</text><circle cx="8" cy="8" r="2.6" fill="#000"/><circle cx="56" cy="8" r="2.6" fill="#000"/><circle cx="8" cy="56" r="2.6" fill="#000"/><circle cx="56" cy="56" r="2.6" fill="#000"/></mask><rect width="64" height="64" rx="4" fill="currentColor" mask="url(#mF)"/></svg><span class="wm"><b>U-NET</b><small>USINAGE</small></span></span><span>Pièces de rack 19 po pour réseaux et centres de données</span><span>© 2026 Rackwerk</span>
+  <span class="logo" style="color:#fff"><svg class="mono" viewBox="0 0 64 64" aria-hidden="true"><mask id="mF"><rect width="64" height="64" fill="#fff"/><text x="32" y="47" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="42" letter-spacing="0" fill="#000">U</text><circle cx="8" cy="8" r="2.6" fill="#000"/><circle cx="56" cy="8" r="2.6" fill="#000"/><circle cx="8" cy="56" r="2.6" fill="#000"/><circle cx="56" cy="56" r="2.6" fill="#000"/></mask><rect width="64" height="64" rx="4" fill="currentColor" mask="url(#mF)"/></svg><span class="wm"><b>U-NET</b><small>USINAGE</small></span></span><span>Pièces de rack 19 po pour réseaux et centres de données</span><span>© 2026 U-net</span>
 </div></footer>
 
 <dialog id="detail"><div style="position:relative"><button class="x" id="closeD" aria-label="Fermer">×</button><div class="pd" id="pd"></div></div></dialog>
@@ -418,7 +418,7 @@ $("#form").onsubmit=async e=>{e.preventDefault();const fm=e.target,ok=$("#formOk
  if(!fm.reportValidity())return;
  const c=$("#kCus").checked,fs=[...$("#fFile").files];
  if($("#fWeb").value)return;
- if(fs.reduce((t,f)=>t+f.size,0)>9.5e6){ok.textContent="Les fichiers joints dépassent 10 Mo au total. Envoyez-les plutôt à ventes.rackwerk@gmail.com.";ok.hidden=false;return}
+ if(fs.reduce((t,f)=>t+f.size,0)>9.5e6){ok.textContent="Les fichiers joints dépassent 10 Mo au total. Envoyez-les plutôt à ventes.u-net@gmail.com.";ok.hidden=false;return}
  const fd=new FormData(),v=id=>$("#"+id).value;
  fd.append("_subject","Demande de soumission - "+(v("fCo")||v("fName")));fd.append("_template","table");fd.append("_captcha","false");
  fd.append("Type de demande",c?"Pièce usinée sur mesure":"Pièces du catalogue");
@@ -426,10 +426,10 @@ $("#form").onsubmit=async e=>{e.preventDefault();const fm=e.target,ok=$("#formOk
  if(c){fd.append("Quantité",v("cQty"));fd.append("Finition",v("cFin"));fd.append("Date souhaitée",v("cDate"));fd.append("Gravure du logo",$("#cLogo").checked?"Oui":"Non")}
  fs.forEach((fl,i)=>fd.append("attachment"+(i?i+1:""),fl));
  btn.disabled=true;btn.textContent="Envoi en cours…";ok.hidden=true;
- try{const r=await fetch("https://formsubmit.co/ajax/ventes.rackwerk@gmail.com",{method:"POST",headers:{Accept:"application/json"},body:fd}),j=await r.json();
+ try{const r=await fetch("https://formsubmit.co/ajax/ventes.u-net@gmail.com",{method:"POST",headers:{Accept:"application/json"},body:fd}),j=await r.json();
   if(!r.ok||String(j.success)!=="true")throw new Error(j.message||"Erreur");
   ok.textContent="Merci ! Votre demande a bien été envoyée. Nous vous répondrons généralement en un jour ouvrable.";ok.hidden=false;fm.reset();kindUpd();if(!c){Q=[];save();draw()}}
- catch(err){ok.textContent="L'envoi n'a pas fonctionné. Écrivez-nous directement à ventes.rackwerk@gmail.com.";ok.hidden=false}
+ catch(err){ok.textContent="L'envoi n'a pas fonctionné. Écrivez-nous directement à ventes.u-net@gmail.com.";ok.hidden=false}
  finally{btn.disabled=false;btn.textContent="Envoyer la demande"}};
 }
 </script>
