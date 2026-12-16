@@ -195,7 +195,7 @@ th{font-weight:500;color:var(--soft);padding-right:12px}
   <div>
     <h2>Demande de soumission</h2>
     <p>Décrivez vos pièces, les quantités et les finitions voulues. Nous répondons généralement en un jour ouvrable.</p>
-    <dl><dt>Courriel</dt><dd>ventes.u-net@gmail.com</dd></dl>
+    <dl><dt>Courriel</dt><dd>ventes.rackwerk@gmail.com</dd></dl>
   </div>
   <form id="form" novalidate>
     <input type="text" id="fWeb" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
@@ -418,7 +418,7 @@ $("#form").onsubmit=async e=>{e.preventDefault();const fm=e.target,ok=$("#formOk
  if(!fm.reportValidity())return;
  const c=$("#kCus").checked,fs=[...$("#fFile").files];
  if($("#fWeb").value)return;
- if(fs.reduce((t,f)=>t+f.size,0)>9.5e6){ok.textContent="Les fichiers joints dépassent 10 Mo au total. Envoyez-les plutôt à ventes.u-net@gmail.com.";ok.hidden=false;return}
+ if(fs.reduce((t,f)=>t+f.size,0)>9.5e6){ok.textContent="Les fichiers joints dépassent 10 Mo au total. Envoyez-les plutôt à ventes.rackwerk@gmail.com.";ok.hidden=false;return}
  const fd=new FormData(),v=id=>$("#"+id).value;
  fd.append("_subject","Demande de soumission - "+(v("fCo")||v("fName")));fd.append("_template","table");fd.append("_captcha","false");
  fd.append("Type de demande",c?"Pièce usinée sur mesure":"Pièces du catalogue");
@@ -426,10 +426,10 @@ $("#form").onsubmit=async e=>{e.preventDefault();const fm=e.target,ok=$("#formOk
  if(c){fd.append("Quantité",v("cQty"));fd.append("Finition",v("cFin"));fd.append("Date souhaitée",v("cDate"));fd.append("Gravure du logo",$("#cLogo").checked?"Oui":"Non")}
  fs.forEach((fl,i)=>fd.append("attachment"+(i?i+1:""),fl));
  btn.disabled=true;btn.textContent="Envoi en cours…";ok.hidden=true;
- try{const r=await fetch("https://formsubmit.co/ajax/ventes.u-net@gmail.com",{method:"POST",headers:{Accept:"application/json"},body:fd}),j=await r.json();
+ try{const r=await fetch("https://formsubmit.co/ajax/ventes.rackwerk@gmail.com",{method:"POST",headers:{Accept:"application/json"},body:fd}),j=await r.json();
   if(!r.ok||String(j.success)!=="true")throw new Error(j.message||"Erreur");
   ok.textContent="Merci ! Votre demande a bien été envoyée. Nous vous répondrons généralement en un jour ouvrable.";ok.hidden=false;fm.reset();kindUpd();if(!c){Q=[];save();draw()}}
- catch(err){ok.textContent="L'envoi n'a pas fonctionné. Écrivez-nous directement à ventes.u-net@gmail.com.";ok.hidden=false}
+ catch(err){ok.textContent="L'envoi n'a pas fonctionné. Écrivez-nous directement à ventes.rackwerk@gmail.com.";ok.hidden=false}
  finally{btn.disabled=false;btn.textContent="Envoyer la demande"}};
 }
 </script>
